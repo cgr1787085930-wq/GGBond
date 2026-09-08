@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temu 商品标题书写模板 · 可控的标题生成器</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        brand: {50:'#e8f6ff',100:'#c7eaff',200:'#8fd4ff',300:'#4fc3f7',400:'#03a9f4',500:'#0288d1',600:'#0277bd',700:'#01579b'},
+        accent:{50:'#fff4e5',100:'#ffe3bb',200:'#ffc77d',300:'#ffab40',400:'#ff9100',500:'#ff6d00',600:'#e65100'}
+      }
+    }
+  }
+}
+</script>
+<style>
+  body{font-family:'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif;}
+  .grain::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:22px 22px;}
+  .card{transition:transform .25s ease,box-shadow .25s ease;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 40px -18px rgba(2,119,189,.35);}
+  .chip{transition:all .15s ease;}
+  .chip.sel{background:#0288d1;color:#fff;border-color:#0288d1;transform:scale(1.04);box-shadow:0 4px 12px -4px rgba(2,136,209,.6);}
+  .fade-up{animation:fadeUp .6s both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .step-bar{transition:all .3s}
+  html{scroll-behavior:smooth}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 grain">
+
+<!-- ===== 首屏 Hero ===== -->
+<section class="bg-gradient-to-br from-brand-600 via-brand-500 to-brand-200 text-white relative overflow-hidden">
+  <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-white/10"></div>
+  <div class="absolute right-32 top-40 w-40 h-40 rounded-full bg-white/10"></div>
+  <div class="max-w-6xl mx-auto px-4 py-14 md:py-20 relative">
+    <div class="fade-up">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-sm mb-4 backdrop-blur">一键生成 · 可直接套用</span>
+      <h1 class="text-3xl md:text-5xl font-black leading-tight mb-4">写标题，像填表格一样简单</h1>
+      <p class="text-lg md:text-xl text-white/90 max-w-2xl mb-8">从站内头部款拆解与实测验证中沉淀出的方法论。选品类、点关键词，系统自动按公式为你拼出贴合商品的标题。</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#gen" class="px-6 py-3 rounded-xl bg-white text-brand-700 font-bold shadow-lg hover:shadow-xl transition">🚀 开始生成标题</a>
+        <a href="#logic" class="px-6 py-3 rounded-xl border border-white/60 text-white font-medium hover:bg-white/10 transition">先看方法论</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="max-w-6xl mx-auto px-4 py-12 space-y-20">
+
+<!-- ===== 核心逻辑 ===== -->
+<section id="logic" class="scroll-mt-20 fade-up">
+  <h2 class="text-2xl md:text-3xl font-black text-brand-700 mb-2">一、标题书写核心逻辑</h2>
+  <p class="text-slate-500 mb-6">理解曝光、点击、流量三个维度的驱动因素，是写好标题的起点。</p>
+  <div class="grid md:grid-cols-3 gap-5">
+    <div class="card bg-white rounded-2xl p-6 border-t-4 border-brand-500 shadow-sm">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="font-bold text-lg mb-2">能不能被搜到</h3>
+      <p class="text-slate-600 text-sm leading-relaxed">依赖「品类词 + 一级需求词」——材质、功能、场景等。你写不进标题，用户就搜不到你。</p>
+    </div>
+    <div class="card bg-white rounded-2xl p-6 border-t-4 border-accent-400 shadow-sm">
+      <div class="text-4xl mb-3">👆</div>
+      <h3 class="font-bold text-lg mb-2">愿不愿意点</h3>
+      <p class="text-slate-600 text-sm leading-relaxed">「功能卖点、场景、季节」等能激发点击欲的词，直接决定搜索结果中的点击率。</p>
+    </div>
+    <div class="card bg-white rounded-2xl p-6 border-t-4 border-brand-300 shadow-sm">
+      <div class="text-4xl mb-3">📈</div>
+      <h3 class="font-bold text-lg mb-2">能不能稳定获流</h3>
+      <p class="text-slate-600 text-sm leading-relaxed">推荐算法综合各维度理解商品适配人群与使用情境。覆盖越完整、越贴合，流量越稳。</p>
+    </div>
+  </div>
+  <div class="mt-6 bg-gradient-to-r from-brand-700 to-brand-400 text-white rounded-2xl p-5 text-center shadow-lg">
+    <p class="font-semibold text-lg">✅ 一句话结论：<span class="font-black">标题 = 把能够被搜索且能刺激点击的维度关键词，完整且贴合地组合起来。</span></p>
+  </div>
+</section>
+
+<!-- ===== 核心公式 ===== -->
+<section id="formula" class="scroll-mt-20 fade-up">
+  <div class="flex items-center justify-between mb-2">
+    <h2 class="text-2xl md:text-3xl font-black text-brand-700">二、标题核心公式</h2>
+    <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-sm font-semibold">维度 5–8 个</span>
+  </div>
+  <p class="text-slate-500 mb-6">这是从 3400 个站内头部款中提炼出的基础高效公式。</p>
+  <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-brand-100">
+    <div class="flex flex-wrap gap-3 justify-center text-sm md:text-base font-bold">
+      <span class="px-3 py-2 rounded-lg bg-brand-700 text-white">人群</span><span class="text-brand-500 text-2xl self-center">+</span>
+      <span class="px-3 py-2 rounded-lg bg-brand-500 text-white">品类词</span><span class="text-brand-500 text-2xl self-center">+</span>
+      <span class="px-3 py-2 rounded-lg bg-brand-400 text-white">场景词</span><span class="text-brand-500 text-2xl self-center">+</span>
+      <span class="px-3 py-2 rounded-lg bg-brand-300 text-white">功能/图案</span><span class="text-brand-500 text-2xl self-center">+</span>
+      <span class="px-3 py-2 rounded-lg bg-accent-400 text-white">风格</span><span class="text-brand-500 text-2xl self-center">+</span>
+      <span class="px-3 py-2 rounded-lg bg-accent-500 text-white">季节/版型/腰型</span><span class="text-brand-500 text-2xl self-center">+</span>
+      <span class="px-3 py-2 rounded-lg bg-slate-500 text-white">细节/规格/面料/颜色</span><span class="text-brand-500 text-2xl self-center">+</span>
+      <span class="px-3 py-2 rounded-lg bg-rose-500 text-white">节日活动</span>
+    </div>
+  </div>
+  <div class="mt-6 grid md:grid-cols-2 gap-5">
+    <div class="card bg-white rounded-2xl p-5 shadow-sm border-l-4 border-brand-700">
+      <h3 class="font-bold mb-2 text-brand-700">🔵 必选维度（保搜索曝光）</h3>
+      <p class="text-slate-600 text-sm">人群、品类、场景</p>
+    </div>
+    <div class="card bg-white rounded-2xl p-5 shadow-sm border-l-4 border-accent-500">
+      <h3 class="font-bold mb-2 text-accent-600">🟠 高优补充（提点击率）</h3>
+      <p class="text-slate-600 text-sm">功能、图案、风格、季节、版型</p>
+    </div>
+    <div class="card bg-white rounded-2xl p-5 shadow-sm border-l-4 border-slate-500">
+      <h3 class="font-bold mb-2 text-slate-700">⚪ 额外拓展（差异化）</h3>
+      <p class="text-slate-600 text-sm">细节特征、规格、面料、颜色、闭合方式</p>
+    </div>
+    <div class="card bg-gradient-to-br from-brand-50 to-white rounded-2xl p-5 shadow-sm border border-brand-200">
+      <h3 class="font-bold mb-2 text-brand-700">✨ 机会点</h3>
+      <p class="text-slate-600 text-sm">面料、颜色、闭合方式使用少，可优先批量尝试；两两组合（闭合+颜色、闭合+面料）有空间。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 分品类 ===== -->
+<section id="cats" class="scroll-mt-20 fade-up">
+  <h2 class="text-2xl md:text-3xl font-black text-brand-700 mb-2">三、分品类标题组合参考</h2>
+  <p class="text-slate-500 mb-6">不同品类维度倾向各有差异，点击下方品类查看对应组合策略。</p>
+  <div class="flex flex-wrap gap-2 mb-6" id="catTabs"></div>
+  <div id="catPanel" class="bg-white rounded-2xl shadow-sm border border-brand-100 p-6"></div>
+</section>
+
+<!-- ===== 标题生成器 ===== -->
+<section id="gen" class="scroll-mt-20">
+  <h2 class="text-2xl md:text-3xl font-black text-brand-700 mb-2">四、标题生成器</h2>
+  <p class="text-slate-500 mb-6">选品类 → 点选关键词 → 即生成英文标题，并自动控制维度数量。可直接复制使用。</p>
+
+  <div class="grid lg:grid-cols-5 gap-6">
+    <!-- 左侧选词面板 -->
+    <div class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-brand-100 p-6 space-y-5">
+      <div>
+        <label class="font-semibold text-sm mb-2 block">① 选择品类</label>
+        <div class="flex flex-wrap gap-2" id="genCats"></div>
+      </div>
+      <div id="dimPanel"></div>
+      <div class="flex items-center justify-between pt-2">
+        <span class="text-xs text-slate-400">已选 <span id="selCount" class="font-bold text-brand-600">0</span> / 推荐 5-8 个维度</span>
+        <button onclick="clearSel()" class="text-sm text-slate-400 hover:text-rose-500 transition">清空重选</button>
+      </div>
+    </div>
+
+    <!-- 右侧生成结果 -->
+    <div class="lg:col-span-2 bg-gradient-to-br from-brand-700 to-brand-400 text-white rounded-2xl p-6 shadow-xl flex flex-col">
+      <h3 class="font-bold text-lg mb-4">生成的标题</h3>
+      <div id="result" class="bg-white/15 backdrop-blur rounded-xl p-4 min-h-[120px] text-sm leading-relaxed font-medium">尚未生成，请先选择品类并点选关键词。</div>
+      <div class="mt-4 text-xs text-white/80">核心公式预览：</div>
+      <div id="formulaPreview" class="mt-1 text-xs text-white/70 font-mono">— — —</div>
+      <div class="mt-auto pt-5 flex gap-3">
+        <button onclick="copyResult()" class="flex-1 bg-white text-brand-700 font-bold py-3 rounded-xl hover:shadow-lg transition active:scale-95">复制标题</button>
+        <button onclick="randomPick()" class="px-4 py-3 rounded-xl bg-white/20 hover:bg-white/30 transition text-sm font-medium">🎲 随机</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 执行SOP ===== -->
+<section class="fade-up">
+  <h2 class="text-2xl md:text-3xl font-black text-brand-700 mb-2">五、标题书写操作步骤（SOP）</h2>
+  <p class="text-slate-500 mb-6">五步走，标准可复用。</p>
+  <div class="grid md:grid-cols-5 gap-4">
+    <div class="card bg-white rounded-2xl p-5 shadow-sm text-center border-t-4 border-brand-500">
+      <div class="w-10 h-10 mx-auto rounded-full bg-brand-100 text-brand-700 font-black flex items-center justify-center mb-3">1</div>
+      <h3 class="font-bold mb-1">拆解原标题</h3>
+      <p class="text-xs text-slate-500 leading-relaxed">提取已有维度与缺失维度</p>
+    </div>
+    <div class="card bg-white rounded-2xl p-5 shadow-sm text-center border-t-4 border-brand-400">
+      <div class="w-10 h-10 mx-auto rounded-full bg-brand-100 text-brand-700 font-black flex items-center justify-center mb-3">2</div>
+      <h3 class="font-bold mb-1">确定公式</h3>
+      <p class="text-xs text-slate-500 leading-relaxed">按品类必选维度兜底</p>
+    </div>
+    <div class="card bg-white rounded-2xl p-5 shadow-sm text-center border-t-4 border-brand-300">
+      <div class="w-10 h-10 mx-auto rounded-full bg-brand-100 text-brand-700 font-black flex items-center justify-center mb-3">3</div>
+      <h3 class="font-bold mb-1">选定关键词</h3>
+      <p class="text-xs text-slate-500 leading-relaxed">热搜词+词库择优，控数量</p>
+    </div>
+    <div class="card bg-white rounded-2xl p-5 shadow-sm text-center border-t-4 border-accent-400">
+      <div class="w-10 h-10 mx-auto rounded-full bg-accent-50 text-accent-600 font-black flex items-center justify-center mb-3">4</div>
+      <h3 class="font-bold mb-1">组合生成</h3>
+      <p class="text-xs text-slate-500 leading-relaxed">按公式顺序，卖点节日前置</p>
+    </div>
+    <div class="card bg-white rounded-2xl p-5 shadow-sm text-center border-t-4 border-rose-400">
+      <div class="w-10 h-10 mx-auto rounded-full bg-rose-50 text-rose-500 font-black flex items-center justify-center mb-3">5</div>
+      <h3 class="font-bold mb-1">校验安全</h3>
+      <p class="text-xs text-slate-500 leading-relaxed">避黑词、控5-8维、留原流量词</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 经验避坑 ===== -->
+<section id="tips" class="scroll-mt-20 fade-up">
+  <h2 class="text-2xl md:text-3xl font-black text-brand-700 mb-6">六、已验证经验与避坑要点</h2>
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="card bg-white rounded-2xl p-6 shadow-sm">
+      <div class="flex items-center gap-3 mb-2"><span class="text-2xl">🎯</span><h3 class="font-bold">节日/活动词、利益点前置</h3></div>
+      <p class="text-slate-600 text-sm">效果最明显，曝光、点击、转化均提升。如 [Father's Day Gift Choice] 前置。</p>
+    </div>
+    <div class="card bg-white rounded-2xl p-6 shadow-sm">
+      <div class="flex items-center gap-3 mb-2"><span class="text-2xl">📊</span><h3 class="font-bold">风格词+热搜词+年龄码段</h3></div>
+      <p class="text-slate-600 text-sm">影响相对稳定，可长期使用（如 hawaiian shirt men、girls clothes 7 8 years）。</p>
+    </div>
+    <div class="card bg-white rounded-2xl p-6 shadow-sm">
+      <div class="flex items-center gap-3 mb-2"><span class="text-2xl">✏️</span><h3 class="font-bold">只加关键词，不大改</h3></div>
+      <p class="text-slate-600 text-sm">避免大批量替换原标题，尽量少影响原有搜推流量。</p>
+    </div>
+    <div class="card bg-white rounded-2xl p-6 shadow-sm">
+      <div class="flex items-center gap-3 mb-2"><span class="text-2xl">🛡️</span><h3 class="font-bold">避开治理黑词</h3></div>
+      <p class="text-slate-600 text-sm">打折促销、侵权词等一律不用，防止治理风险。</p>
+    </div>
+    <div class="card bg-white rounded-2xl p-6 shadow-sm md:col-span-2">
+      <div class="flex items-center gap-3 mb-2"><span class="text-2xl">🌍</span><h3 class="font-bold">小语种标题同理</h3></div>
+      <p class="text-slate-600 text-sm">按目标语言阅读习惯调整语序与表达。例如墨西哥西语版："Pack de 3 Camisetas para Hombre... Estilo Y2K, Streetwear Urbano, Casual para Trabajo, Salidas y Uso Diario"——开头突出件数卖点，补人群定位，强化复古街头风格与使用场景。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-slate-800 text-slate-400 py-8 mt-10">
+  <div class="max-w-6xl mx-auto px-4 text-center text-sm">
+    <p class="mb-2">Temu 商品标题书写模板 · 依据站内标题拆解与实测经验整理</p>
+    <p>核心公式：人群 + 品类 + 场景 + 功能/图案 + 风格 + 季节/版型 + 细节/规格/面料/颜色 + 节日</p>
+  </div>
+</footer>
+
+<script>
+// ===== 数据：分品类维度策略 =====
+const CATS = {
+  "短裤": {
+    must:"品类(Shorts)+场景(Casual/Beach)+腰型(Drawstring)",
+    pick:"功能(Breathable/Quick-Dry)+季节(Summer)+图案(Print)",
+    extra:"面料材质、闭合方式"
+  },
+  "衬衫": {
+    must:"品类(Shirt)+图案(Print/Solid)+领型(Lapel/Crew Neck)",
+    pick:"场景(Casual/Business)+袖长(Short/Long Sleeve)+风格(Fashion/Vintage)",
+    extra:"面料材质+闭合方式+颜色"
+  },
+  "T恤": {
+    must:"品类(T-Shirt/Tee)+图案(Print)+领型(Crew Neck)+袖长(Short Sleeve)",
+    pick:"风格(Fashion/Trendy)+功能(Breathable/Stretch)",
+    extra:"面料材质+颜色"
+  },
+  "套装": {
+    must:"品类(Suit/Set)+规格(Set/2pc/3pc)+场景(Casual/Business)",
+    pick:"季节+版型+风格",
+    extra:"面料材质+图案+节日"
+  },
+  "长裤": {
+    must:"品类(Pants/Trousers)+场景(Casual)+腰型(Elastic/Drawstring)",
+    pick:"季节(Autumn/Winter)+版型(Straight/Tapered)+功能(Stretch)",
+    extra:"面料材质"
+  },
+  "正装": {
+    must:"品类(Jacket/Blazer/Vest)+场景(Business)+风格(Formal/Classic)",
+    pick:"领型(Lapel)+版型(Slim Fit)+闭合(Button Closure)",
+    extra:"面料+颜色"
+  },
+  "泳衣": {
+    must:"品类(Swimwear/Trunks)+场景(Beach/Swim)+季节(Summer)",
+    pick:"功能(Quick-Dry)+图案(Print/Solid)+腰型(Drawstring)",
+    extra:"版型+颜色"
+  }
+};
+
+// ===== 数据：关键词词库（按维度） =====
+// 每个维度: key, label, words[], tail(是否放尾部), head(是否放头部,用于前置卖点)
+const DIMS = [
+  {key:'Head', label:'🎯 头部卖点/节日（前置）', head:true, tail:false,
+   words:['[Gift Choice]','[Father\'s Day Gift]','[Holiday Gift]','Best Seller','New Arrival','2pcs/3pcs Set','Value Pack']},
+  {key:'Audience', label:'👥 人群', head:false, tail:false,
+   words:['For Men',"Men's",'For Women','For Boys','For Girls','Big and Tall','Plus Size','Toddler','Kids','Tween Girls','Unisex']},
+  {key:'Category', label:'👕 品类词', head:false, tail:false,
+   words:['Shirt','T-Shirt','Tee','Hoodie','Sweatshirt','Polo Shirt','Jacket','Blazer','Pants','Shorts','Cargo Shorts','Suit Set','Swim Trunks','Vest','Tank Top','Boxers','Socks','Jersey']},
+  {key:'Pattern', label:'🎨 图案/花色', head:false, tail:false,
+   words:['Solid','Striped','Floral','Plaid','Checkered','Color-Block','Printed','Graphic','Embroidered','Tie-Dye','Polka Dot','Camouflage','Hawaiian Print','Retro Print','Leopard Print']},
+  {key:'Neck', label:'🔘 领型', head:false, tail:false,
+   words:['Crew Neck','V-Neck','Stand Collar','Lapel','Cuban Collar','High Neck','Polo Collar','Henley Neck']},
+  {key:'Sleeve', label:'🧵 袖长', head:false, tail:false,
+   words:['Short Sleeve','Long Sleeve','Sleeveless','3/4 Sleeve','Raglan Sleeve']},
+  {key:'Fit', label:'📐 版型', head:false, tail:false,
+   words:['Slim Fit','Loose Fit','Oversized','Relaxed Fit','Regular Fit','Straight Leg','Wide Leg','High-Waist','Boyfriend Fit','A-Line','Tapered','Cropped']},
+  {key:'Waist', label:'🔗 腰型', head:false, tail:false,
+   words:['Drawstring','Elastic Waist','High-Rise','Adjustable Waist','Belted']},
+  {key:'Closure', label:'⚙️ 闭合方式', head:false, tail:false,
+   words:['Button-Up','Zip-Up','Pullover','Button Closure','Drawcord']},
+  {key:'Style', label:'💅 风格', head:false, tail:false,
+   words:['Fashion','Trendy','Stylish','Vintage','Retro','Classic','Formal','Casual','Business','Streetwear','Urban','Y2K','Minimalist','Bohemian','Hipster','Elegant','Chic','Hawaiian','Athleisure']},
+  {key:'Function', label:'⚡ 功能特性', head:false, tail:false,
+   words:['Breathable','Quick-Dry','Stretch','Moisture-Wicking','Water-Resistant','Comfortable','Lightweight','Warm','Windproof','Compression']},
+  {key:'Scene', label:'📍 场景', head:false, tail:false,
+   words:['For Office','For Work','Casual Wear','Daily Wear','For Dating','For Wedding','For Dating','For Hiking','For Fishing','For Hunting','For Camping','For Gym','For Running','For Outdoor','For Beach','For Vacation','For Party','For School','For Street','Graduation','Athletic']},
+  {key:'Season', label:'❄️ 季节', head:false, tail:false,
+   words:['Spring','Summer','Autumn','Winter','All Seasons','Fall & Winter','Summer & Autumn','For Warm Weather','For Cold Weather']},
+  {key:'Detail', label:'🔧 细节特征', head:false, tail:false,
+   words:['With Pockets','With Hood','Ribbed Hem','Cuffed Hem','Zipper','With Drawstring','Patchwork','Pleated','Ruched','Ruffled','With Belt']},
+  {key:'Fabric', label:'🧶 面料/材质', head:false, tail:false,
+   words:['Cotton','Pure Cotton','Cotton Blend','Polyester','Linen','Soft Fabric','Denim','Knit','Fleece','Wrinkle-Free','Stretch Fabric']},
+  {key:'Color', label:'🎨 颜色', head:false, tail:false,
+   words:['Black','White','Grey','Navy','Blue','Green','Brown','Khaki','Beige','Red','Pink','Purple','Yellow','Multi-Color','Colorful']},
+  {key:'Spec', label:'📦 规格/件数', head:false, tail:false,
+   words:['2pcs Set','3pcs Set','Multipack','Bundle','Pack of 2','Pack of 3','5 Pairs']}
+];
+
+let currentCat = '衬衫';
+const sel = {}; // dimKey -> word(s)
+
+// ===== 渲染品类 Tab =====
+function renderTabs(){
+  const tabs = document.getElementById('catTabs');
+  tabs.innerHTML = Object.keys(CATS).map(c=>
+    `<button data-cat="${c}" onclick="setCat('${c}')" class="chip px-4 py-2 rounded-full border ${c===currentCat?'sel':'border-brand-200 text-brand-700 bg-white'} font-medium text-sm">${c}</button>`
+  ).join('');
+}
+function setCat(c){
+  currentCat=c; renderTabs(); renderPanel();
+  // 同步生成器品类
+  renderGenCats();
+  document.querySelectorAll('#genCats button').forEach(b=>{
+    b.classList.toggle('sel', b.dataset.c===c);
+  });
+}
+function renderPanel(){
+  const d=CATS[currentCat];
+  document.getElementById('catPanel').innerHTML = `
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="bg-brand-50 rounded-xl p-4 border border-brand-100">
+        <div class="font-bold text-brand-700 mb-2">必选维度（保搜索曝光）</div>
+        <p class="text-slate-600 text-sm leading-relaxed">${d.must}</p>
+      </div>
+      <div class="bg-accent-50 rounded-xl p-4 border border-accent-100">
+        <div class="font-bold text-accent-600 mb-2">高优补充（提点击率）</div>
+        <p class="text-slate-600 text-sm leading-relaxed">${d.pick}</p>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+        <div class="font-bold text-slate-700 mb-2">额外拓展（差异化）</div>
+        <p class="text-slate-600 text-sm leading-relaxed">${d.extra}</p>
+      </div>
+    </div>`;
+}
+
+// ===== 渲染生成器 =====
+function renderGenCats(){
+  const g=document.getElementById('genCats');
+  g.innerHTML = Object.keys(CATS).map(c=>
+    `<button data-c="${c}" onclick="setGenCat('${c}')" class="chip px-3 py-1.5 rounded-lg border ${c===currentCat?'sel':'border-brand-200 text-brand-700 bg-white'} text-xs font-medium">${c}</button>`
+  ).join('');
+}
+function setGenCat(c){ currentCat=c; renderGenCats(); setCat(c); selClearAll(); }
+
+function renderDims(){
+  const panel=document.getElementById('dimPanel');
+  panel.innerHTML = DIMS.map(d=>{
+    const chosen = sel[d.key] ? sel[d.key].join(', ') : '';
+    return `
+    <div class="border border-slate-200 rounded-xl p-4">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-semibold text-sm">${d.label}</span>
+        <span class="text-xs text-slate-400">${chosen||'未选'}</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        ${d.words.map(w=>`<button onclick="toggle('${d.key}','${w.replace(/'/g,"\\'")}')" class="chip px-2.5 py-1 rounded-full border border-slate-200 text-xs text-slate-600 hover:border-brand-400 ${sel[d.key]&&sel[d.key].includes(w)?'sel':''}">${w}</button>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggle(key,w){
+  if(!sel[key]) sel[key]=[];
+  const i=sel[key].indexOf(w);
+  if(i>-1) sel[key].splice(i,1); else sel[key].push(w);
+  if(sel[key].length===0) delete sel[key];
+  renderDims(); renderResult(); updateCount();
+}
+
+function selClearAll(){ Object.keys(sel).forEach(k=>delete sel[k]); renderDims(); renderResult(); updateCount(); }
+function clearSel(){ selClearAll(); }
+
+function updateCount(){
+  let n=0; Object.values(sel).forEach(a=>n+=a.length);
+  document.getElementById('selCount').textContent=n;
+}
+
+function renderResult(){
+  let parts=[];
+  DIMS.forEach(d=>{
+    if(d.head && sel[d.key]) sel[d.key].forEach(w=>parts.push(w));
+  });
+  DIMS.forEach(d=>{
+    if((!d.head) && sel[d.key]) sel[d.key].forEach(w=>parts.push(w));
+  });
+  const formula = Object.keys(sel).map(k=>{
+    const d=DIMS.find(x=>x.key===k); return d.label.replace(/^[^ ]+ /,'');
+  }).join(' + ') || '—';
+  document.getElementById('formulaPreview').textContent = formula;
+  const box=document.getElementById('result');
+  if(parts.length===0){ box.textContent='尚未生成，请先选择品类并点选关键词。'; box.className='bg-white/15 backdrop-blur rounded-xl p-4 min-h-[120px] text-sm leading-relaxed font-medium'; return; }
+  box.textContent = parts.join(' ');
+  box.className='bg-white/15 backdrop-blur rounded-xl p-4 min-h-[120px] text-sm leading-relaxed font-medium font-mono';
+}
+
+function randomPick(){
+  selClearAll();
+  const dims=[...DIMS];
+  // 随机挑 5-8 维
+  const n = 5+Math.floor(Math.random()*4);
+  // 先随机洗牌
+  for(let i=dims.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[dims[i],dims[j]]=[dims[j],dims[i]];}
+  const picked=dims.slice(0,n);
+  picked.forEach(d=>{
+    const w=d.words[Math.floor(Math.random()*d.words.length)];
+    sel[d.key]=[w];
+  });
+  renderDims(); renderResult(); updateCount();
+}
+
+async function copyResult(){
+  const txt=document.getElementById('result').textContent;
+  if(!txt || txt.includes('尚未生成')){ alert('请先生成标题'); return; }
+  try{ await navigator.clipboard.writeText(txt); alert('✓ 已复制到剪贴板'); }
+  catch(e){ /* fallback */ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); alert('✓ 已复制到剪贴板'); }
+}
+
+// init
+renderTabs(); renderPanel(); renderGenCats(); renderDims(); renderResult(); updateCount();
+</script>
+<script>
+// 向父页上报自身内容高度（配合 index 的 iframe 高度自适应）
+(function () {
+  function report() {
+    if (!window.parent || window.parent === window) return;
+    var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    if (h > 0) window.parent.postMessage({ type: 'frame-height', height: h }, '*');
+  }
+  window.addEventListener('load', report);
+  window.addEventListener('resize', report);
+  setTimeout(report, 60);
+  setTimeout(report, 300);
+})();
+</script>
+</body>
+</html>
