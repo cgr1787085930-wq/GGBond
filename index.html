@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>万金油 LOGO 库 · 68 枚通用图形</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#eae3d3;
+    --paper-2:#f7f3e8;
+    --ink:#14120f;
+    --muted:#6e675a;
+    --accent:#d93a16;
+    --green:#1e3a2f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans SC",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .serif{font-family:"Instrument Serif",Georgia,serif}
+  .serif-sc{font-family:"Noto Serif SC","Songti SC",serif}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* 纸张颗粒 */
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:80;pointer-events:none;
+    opacity:.28;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.6'/></svg>");
+    mix-blend-mode:multiply;
+  }
+
+  /* 顶部跑马灯 */
+  .ticker{overflow:hidden;white-space:nowrap}
+  .ticker-track{display:inline-flex;gap:0;animation:marquee 26s linear infinite;will-change:transform}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  @keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+  /* 旋转徽章 */
+  .spin-slow{animation:spin 22s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* 卡片 */
+  .card{
+    display:block;width:100%;text-align:left;
+    background:var(--paper-2);
+    border:1px solid rgba(20,18,15,.14);
+    break-inside:avoid;
+    margin:0 0 16px;
+    transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1),border-color .35s;
+    cursor:pointer;
+    position:relative;
+  }
+  .card:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 rgba(20,18,15,.9);border-color:rgba(20,18,15,.75)}
+  .card img{display:block;width:100%;height:auto;background:#efe9db}
+  .card .idx{position:absolute;top:8px;left:8px;font-size:10px;letter-spacing:.08em;background:rgba(20,18,15,.86);color:#f2ecdd;padding:2px 6px}
+  .card .meta{border-top:1px dashed rgba(20,18,15,.22);padding:9px 10px 10px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .card .meta .ttl{font-size:13px;font-weight:500;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card .meta .tg{font-size:10px;color:var(--muted);white-space:nowrap}
+  .card:hover .tg{color:var(--accent)}
+
+  /* 进入动画 */
+  .reveal{opacity:0;transform:translateY(18px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+
+  /* chip */
+  .chip{
+    border:1px solid rgba(20,18,15,.2);
+    padding:5px 11px;border-radius:999px;
+    font-size:12px;letter-spacing:.02em;
+    white-space:nowrap;transition:.25s;cursor:pointer;
+    background:transparent;color:var(--ink);
+  }
+  .chip:hover{border-color:rgba(20,18,15,.7)}
+  .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip .cnt{font-size:10px;opacity:.55;margin-left:4px}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(15,13,11,.94);display:none}
+  .lb.open{display:flex}
+  .lb img{max-height:74vh;max-width:100%;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .lb-btn{transition:.2s}
+  .lb-btn:hover{background:rgba(242,236,221,.18)}
+
+  .nav-arrow{transition:transform .3s,background .3s}
+  .nav-arrow:hover{transform:translateX(3px)}
+  .nav-arrow.prev:hover{transform:translateX(-3px)}
+
+  ::selection{background:var(--accent);color:#fff}
+
+  /* 滚动条 */
+  .scrollbar-hide::-webkit-scrollbar{display:none}
+  .scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+</style>
+</head>
+<body class="antialiased">
+
+  <!-- 顶部跑马灯 -->
+  <div class="ticker bg-[var(--ink)] text-[var(--paper)] py-[7px] border-b border-black/40">
+    <div class="ticker-track mono text-[10px] uppercase tracking-[0.34em]">
+      <span class="px-6">ALL-PURPOSE LOGO LIBRARY</span><span class="text-[var(--accent)]">✦</span>
+      <span class="px-6">68 枚通用图形 · 一稿通吃全品类</span><span class="text-[var(--accent)]">✦</span>
+      <span class="px-6">CITY / SPORT / ANIMAL / LETTERING</span><span class="text-[var(--accent)]">✦</span>
+      <span class="px-6">爆款开款参考集</span><span class="text-[var(--accent)]">✦</span>
+      <span class="px-6">ALL-PURPOSE LOGO LIBRARY</span><span class="text-[var(--accent)]">✦</span>
+      <span class="px-6">68 枚通用图形 · 一稿通吃全品类</span><span class="text-[var(--accent)]">✦</span>
+      <span class="px-6">CITY / SPORT / ANIMAL / LETTERING</span><span class="text-[var(--accent)]">✦</span>
+      <span class="px-6">爆款开款参考集</span><span class="text-[var(--accent)]">✦</span>
+    </div>
+  </div>
+
+  <!-- 页眉 -->
+  <header class="sticky top-0 z-50 bg-[var(--paper)]/88 backdrop-blur border-b border-black/10">
+    <div class="max-w-[1500px] mx-auto px-5 sm:px-8 h-[62px] flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="relative w-9 h-9 rounded-full border border-[var(--ink)] flex items-center justify-center text-[11px] font-semibold tracking-tight group-hover:bg-[var(--ink)] group-hover:text-[var(--paper)] transition-colors">万金</span>
+        <span class="serif-sc text-[15px] font-bold tracking-tight">油 · LOGO 库</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 mono text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">
+        <a href="#hero" class="hover:text-[var(--ink)] transition-colors">Index</a>
+        <a href="#library" class="hover:text-[var(--ink)] transition-colors">Library</a>
+        <a href="#note" class="hover:text-[var(--ink)] transition-colors">Usage</a>
+      </nav>
+      <div class="mono text-[11px] tracking-[0.14em] flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"></span>
+        <span class="hidden sm:inline text-[var(--muted)]">TOTAL</span>
+        <span>68</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主视觉 -->
+  <section id="hero" class="max-w-[1500px] mx-auto px-5 sm:px-8 pt-10 pb-8 md:pt-16 md:pb-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div class="lg:col-span-7">
+        <p class="mono text-[11px] tracking-[0.28em] uppercase text-[var(--muted)] mb-5">All-Purpose · Print Assets · 2026</p>
+        <h1 class="serif-sc font-black leading-[0.86] tracking-[-0.03em]">
+          <span class="block text-[clamp(4.2rem,13vw,10.6rem)]">万金油</span>
+          <span class="block mt-2 md:mt-3 text-[clamp(1.5rem,4.2vw,3.2rem)] font-bold">
+            <span class="serif italic font-normal">Logo</span>
+            <span class="text-[var(--accent)]">库</span>
+            <span class="text-[var(--muted)] font-normal text-[clamp(.9rem,1.6vw,1.3rem)] tracking-normal">／ 68 枚通用图形</span>
+          </span>
+        </h1>
+        <p class="mt-7 max-w-[40ch] text-[15px] leading-[1.9] text-[var(--muted)]">
+          城市名字、运动剪影、徽章字母、动物图腾——一套压箱底的「万金油」图形。
+          换个城市名、换个字母、换个底色，就能重新开一款。
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#library" class="inline-flex items-center gap-2 bg-[var(--ink)] text-[var(--paper)] px-6 py-3 text-[13px] tracking-wide hover:bg-[var(--accent)] transition-colors">
+            浏览全部 68 枚 <span class="mono">→</span>
+          </a>
+          <button id="randomBtn" class="inline-flex items-center gap-2 border border-[var(--ink)]/40 px-6 py-3 text-[13px] hover:border-[var(--ink)] transition-colors">
+            随机抽一枚 <span class="mono">✦</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 relative h-[340px] sm:h-[420px]">
+        <div class="absolute top-2 right-6 w-[150px] h-[150px] hidden sm:block">
+          <svg viewBox="0 0 200 200" class="spin-slow w-full h-full">
+            <defs>
+              <path id="circlePath" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/>
+            </defs>
+            <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(20,18,15,.25)" stroke-width="1"/>
+            <text class="mono" font-size="13.5" letter-spacing="4.2" fill="var(--ink)">
+              <textPath href="#circlePath">ONE STYLE FITS ALL · 一稿通吃 · ONE STYLE FITS ALL · </textPath>
+            </text>
+            <text x="100" y="112" text-anchor="middle" font-size="40" font-family="Instrument Serif, serif" fill="var(--accent)">68</text>
+          </svg>
+        </div>
+
+        <figure class="absolute left-0 top-12 w-[46%] rotate-[-7deg] bg-[var(--paper-2)] p-2 border border-black/15 shadow-[10px_10px_0_rgba(20,18,15,.85)]">
+          <img src="images/logo-02.png" alt="皇冠狮王" class="w-full h-auto block">
+          <figcaption class="mono text-[9px] tracking-[0.18em] mt-2 text-[var(--muted)]">No.02 · ANIMAL</figcaption>
+        </figure>
+        <figure class="absolute left-[34%] top-[26%] w-[52%] rotate-[5deg] bg-[var(--paper-2)] p-2 border border-black/15 shadow-[10px_10px_0_rgba(20,18,15,.85)]">
+          <img src="images/logo-31.png" alt="THE EMPIRE CITY" class="w-full h-auto block">
+          <figcaption class="mono text-[9px] tracking-[0.18em] mt-2 text-[var(--muted)]">No.31 · CITY</figcaption>
+        </figure>
+        <figure class="absolute right-0 bottom-0 w-[42%] rotate-[9deg] bg-[var(--paper-2)] p-2 border border-black/15 shadow-[10px_10px_0_rgba(20,18,15,.85)]">
+          <img src="images/logo-46.png" alt="皇冠月桂 M" class="w-full h-auto block">
+          <figcaption class="mono text-[9px] tracking-[0.18em] mt-2 text-[var(--muted)]">No.46 · BADGE</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分隔 -->
+  <div class="border-y border-black/10 bg-[var(--paper-2)]/60">
+    <div class="max-w-[1500px] mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 mono text-[10.5px] tracking-[0.2em] uppercase text-[var(--muted)]">
+      <span>Archive 001 — Bestseller Reference</span>
+      <span>城市 · 运动 · 动物 · 徽章 · 字母</span>
+      <span>点击任意图形放大查看</span>
+    </div>
+  </div>
+
+  <!-- 素材库 -->
+  <section id="library" class="max-w-[1500px] mx-auto px-5 sm:px-8 py-10 md:py-14">
+
+    <div class="sticky top-[62px] z-40 bg-[var(--paper)]/94 backdrop-blur pt-3 pb-4 -mx-5 px-5 sm:-mx-8 sm:px-8 border-b border-black/5">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-4">
+        <div class="relative flex-1 min-w-0">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)] text-[13px]">⌕</span>
+          <input id="search" type="text" placeholder="搜索名字、城市、字母、题材…" autocomplete="off"
+            class="w-full bg-[var(--paper-2)] border border-black/15 pl-8 pr-3 py-[10px] text-[13px] outline-none focus:border-[var(--ink)] transition-colors placeholder:text-[var(--muted)]/70">
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="count" class="mono text-[11px] tracking-[0.14em] text-[var(--muted)]">68 / 68</span>
+          <div class="flex items-center gap-1">
+            <button id="sortIdx" class="chip on" data-sort="idx">按编号</button>
+            <button id="sortShuffle" class="chip" data-sort="rand">打乱</button>
+          </div>
+        </div>
+      </div>
+      <div id="chips" class="mt-3 flex gap-2 overflow-x-auto scrollbar-hide pb-1"></div>
+    </div>
+
+    <div id="grid" class="mt-7 columns-2 sm:columns-3 lg:columns-4 xl:columns-5 gap-4"></div>
+
+    <div id="empty" class="hidden py-24 text-center">
+      <p class="serif text-5xl text-[var(--muted)]">No match.</p>
+      <p class="mt-4 text-[13px] text-[var(--muted)]">没有找到这个名字，换个关键词试试。</p>
+      <button id="clearBtn" class="mt-6 border border-[var(--ink)]/40 px-5 py-2 text-[12px] hover:border-[var(--ink)] transition-colors">清空筛选</button>
+    </div>
+  </section>
+
+  <!-- 使用说明 -->
+  <section id="note" class="border-t border-black/10 bg-[var(--ink)] text-[var(--paper)]">
+    <div class="max-w-[1500px] mx-auto px-5 sm:px-8 py-14 md:py-20 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-5">
+        <p class="mono text-[10.5px] tracking-[0.28em] uppercase text-[var(--paper)]/50">How to use</p>
+        <h2 class="serif-sc font-black text-[clamp(2rem,5vw,3.4rem)] leading-[1.05] mt-4">一稿四改，<br>就够开一轮款。</h2>
+      </div>
+      <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+        <div>
+          <p class="mono text-[var(--accent)] text-[11px] tracking-[0.2em]">01 / 换地名</p>
+          <p class="mt-2 text-[14px] leading-[1.85] text-[var(--paper)]/75">LOS ANGELES → HOUSTON → MILANO → PARIS，同一套排版结构可平移到一个城市系列。</p>
+        </div>
+        <div>
+          <p class="mono text-[var(--accent)] text-[11px] tracking-[0.2em]">02 / 换字母</p>
+          <p class="mt-2 text-[14px] leading-[1.85] text-[var(--paper)]/75">字母标最省事：HK、NYC、M、R、H——换成自有标识，徽章骨架照样成立。</p>
+        </div>
+        <div>
+          <p class="mono text-[var(--accent)] text-[11px] tracking-[0.2em]">03 / 换底色</p>
+          <p class="mt-2 text-[14px] leading-[1.85] text-[var(--paper)]/75">黑金、米黑、粉白、深蓝红——同一图形换配色，就是一条新的颜色线。</p>
+        </div>
+        <div>
+          <p class="mono text-[var(--accent)] text-[11px] tracking-[0.2em]">04 / 换载体</p>
+          <p class="mt-2 text-[14px] leading-[1.85] text-[var(--paper)]/75">T恤 → 卫衣 → 拉链夹克，大小比例与位置跟着载体走。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-[var(--ink)] text-[var(--paper)]/45 border-t border-white/10">
+    <div class="max-w-[1500px] mx-auto px-5 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-2 mono text-[10px] tracking-[0.2em] uppercase">
+      <span>万金油 LOGO 库 · 68 枚</span>
+      <span>Reference only · 版权自查后再上款</span>
+    </div>
+  </footer>
+
+  <!-- 灯箱 -->
+  <div id="lb" class="lb items-center justify-center p-4 sm:p-8">
+    <button id="lbClose" class="absolute top-4 right-4 sm:top-6 sm:right-6 text-[var(--paper)]/70 hover:text-[var(--paper)] text-3xl leading-none w-10 h-10 lb-btn">×</button>
+    <button id="lbPrev" class="nav-arrow prev absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 text-[var(--paper)]/80 hover:text-[var(--paper)] text-2xl lb-btn">‹</button>
+    <button id="lbNext" class="nav-arrow absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 text-[var(--paper)]/80 hover:text-[var(--paper)] text-2xl lb-btn">›</button>
+    <div class="flex flex-col md:flex-row items-center gap-6 md:gap-10 max-w-[1200px] w-full justify-center">
+      <div class="flex items-center justify-center flex-1 min-h-0">
+        <img id="lbImg" src="" alt="">
+      </div>
+      <aside class="w-full md:w-[240px] shrink-0 text-[var(--paper)]">
+        <p id="lbIdx" class="mono text-[11px] tracking-[0.26em] text-[var(--paper)]/45">No.00</p>
+        <h3 id="lbTitle" class="serif-sc text-2xl font-bold mt-3 leading-snug"></h3>
+        <p id="lbSub" class="text-[13px] text-[var(--paper)]/60 mt-2"></p>
+        <div id="lbTags" class="flex flex-wrap gap-1.5 mt-5"></div>
+        <div class="mt-7 flex gap-2">
+          <button id="lbCopy" class="flex-1 border border-[var(--paper)]/25 py-2 text-[12px] hover:border-[var(--paper)]/70 transition-colors">复制编号</button>
+          <a id="lbDown" href="#" download class="flex-1 border border-[var(--paper)]/25 py-2 text-[12px] text-center hover:border-[var(--paper)]/70 transition-colors">下载原图</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+<script>
+  const DATA = [
+    {n:1,t:"奔马",x:"动物剪影",g:["动物","复古"]},
+    {n:2,t:"皇冠狮王",x:"纹身徽章",g:["动物","徽章","复古"]},
+    {n:3,t:"金马头",x:"金属质感",g:["动物","徽章"]},
+    {n:4,t:"白跃马",x:"剪影",g:["动物","符号"]},
+    {n:5,t:"独角兽",x:"剪影",g:["动物","符号"]},
+    {n:6,t:"跃马标",x:"运动标志",g:["动物","运动","徽章"]},
+    {n:7,t:"飞鸟",x:"摄影剪影",g:["动物","复古"]},
+    {n:8,t:"海鸥",x:"极简剪影",g:["动物","复古"]},
+    {n:9,t:"牛头骨",x:"西部图腾",g:["动物","复古","徽章"]},
+    {n:10,t:"公牛标",x:"公牛标志",g:["动物","运动","徽章"]},
+    {n:11,t:"骑马人",x:"剪影",g:["运动","符号"]},
+    {n:12,t:"鹿头",x:"部落图腾",g:["动物","徽章"]},
+    {n:13,t:"狐狸头",x:"线稿",g:["动物","徽章"]},
+    {n:14,t:"跃猫",x:"剪影",g:["动物","符号"]},
+    {n:15,t:"CALIFORNIA EST.1776",x:"LOS ANGELES",g:["文字","城市","复古"]},
+    {n:16,t:"CALIFORNIA USA",x:"学院字",g:["文字","城市","复古"]},
+    {n:17,t:"L|A LOS ANGELES",x:"米色T恤",g:["文字","城市"]},
+    {n:18,t:"LOS ANGELES",x:"白色T恤",g:["文字","城市"]},
+    {n:19,t:"手写 Los Angeles",x:"签名体",g:["文字","城市"]},
+    {n:20,t:"LOS ANGELES CALIFORNIA",x:"拱形排版",g:["文字","城市","复古"]},
+    {n:21,t:"LOS ANGELES EST·1776",x:"压印",g:["文字","城市","复古"]},
+    {n:22,t:"NEW YORK U.S.A",x:"拱形排版",g:["文字","城市","复古"]},
+    {n:23,t:"NEW YORK",x:"拉链夹克",g:["文字","城市","运动"]},
+    {n:24,t:"NEW YORK / BROOKLYN",x:"手写体",g:["文字","城市","复古"]},
+    {n:25,t:"HOUSTON 1986",x:"复古运动",g:["文字","城市","复古"]},
+    {n:26,t:"HK",x:"字母标",g:["文字","符号"]},
+    {n:27,t:"NY 球衣",x:"条纹球衣",g:["文字","城市","运动"]},
+    {n:28,t:"NYC 卫衣",x:"休闲卫衣",g:["文字","城市"]},
+    {n:29,t:"NYC",x:"黑底白字",g:["文字","城市"]},
+    {n:30,t:"BROOKLYN",x:"米色卫衣",g:["文字","城市","复古"]},
+    {n:31,t:"THE EMPIRE CITY",x:"NEW YORK",g:["文字","城市","复古"]},
+    {n:32,t:"MILANO ITALIA",x:"极简文字",g:["文字","城市"]},
+    {n:33,t:"MILANO ITALY",x:"黑底白字",g:["文字","城市"]},
+    {n:34,t:"MILANO",x:"粉色圆标",g:["文字","徽章"]},
+    {n:35,t:"PARIS 红条",x:"黑T恤",g:["文字","城市","运动"]},
+    {n:36,t:"PARIS 双线",x:"深蓝底",g:["文字","城市","运动"]},
+    {n:37,t:"PARIS",x:"几何字",g:["文字","城市"]},
+    {n:38,t:"PARIS FRANCE",x:"三色旗条",g:["文字","城市"]},
+    {n:39,t:"手写 Paris",x:"渐变手写",g:["文字","城市"]},
+    {n:40,t:"高尔夫人物",x:"挥杆剪影",g:["运动","户外"]},
+    {n:41,t:"登山者",x:"户外剪影",g:["运动","户外"]},
+    {n:42,t:"高尔夫挥杆",x:"深蓝黄",g:["运动","户外"]},
+    {n:43,t:"高尔夫剪影",x:"复古米黑",g:["运动","户外"]},
+    {n:44,t:"篮球运球",x:"红黑剪影",g:["运动"]},
+    {n:45,t:"头盔徽章",x:"几何拼接",g:["徽章","复古"]},
+    {n:46,t:"皇冠月桂 M",x:"金黑徽章",g:["徽章","复古"]},
+    {n:47,t:"BOSS",x:"时尚字标",g:["文字"]},
+    {n:48,t:"R 徽章",x:"3D 复古",g:["徽章","复古"]},
+    {n:49,t:"闪电 H",x:"红色电竞感",g:["文字","运动"]},
+    {n:50,t:"手写 Kang",x:"签名体",g:["文字"]},
+    {n:51,t:"手写 m",x:"极简手写",g:["文字"]},
+    {n:52,t:"運命",x:"竖排书法",g:["文字"]},
+    {n:53,t:"花体字母",x:"复古花体",g:["文字","复古"]},
+    {n:54,t:"GYM",x:"杠铃图案",g:["运动","符号"]},
+    {n:55,t:"faith",x:"手写体",g:["文字","宗教"]},
+    {n:56,t:"Freedom",x:"手写做旧",g:["文字","复古"]},
+    {n:57,t:"BLACK",x:"黑红字标",g:["文字"]},
+    {n:58,t:"帆船",x:"线条标志",g:["航海","复古"]},
+    {n:59,t:"锚",x:"航海符号",g:["航海","符号"]},
+    {n:60,t:"翅膀",x:"徽标",g:["运动","符号"]},
+    {n:61,t:"几何哑铃",x:"器械图形",g:["运动","符号"]},
+    {n:62,t:"哑铃图标",x:"极简图标",g:["运动","符号"]},
+    {n:63,t:"FUTURE",x:"山形条标",g:["文字","户外"]},
+    {n:64,t:"MOUNTAIN",x:"圆形徽章",g:["户外","徽章"]},
+    {n:65,t:"棕榈树",x:"热带剪影",g:["植物","复古"]},
+    {n:66,t:"闪电",x:"极简符号",g:["运动","符号"]},
+    {n:67,t:"星轨",x:"星星与轨道",g:["宇宙","符号"]},
+    {n:68,t:"抽象山峰",x:"极简线条",g:["户外","复古"]}
+  ];
+  const pad = n => String(n).padStart(2,'0');
+  const imgSrc = n => 'images/logo-' + pad(n) + '.png';
+
+  const grid = document.getElementById('grid');
+  const chipsWrap = document.getElementById('chips');
+  const countEl = document.getElementById('count');
+  const searchEl = document.getElementById('search');
+  const emptyEl = document.getElementById('empty');
+
+  let activeTag = '全部';
+  let keyword = '';
+  let orderNums = DATA.map(d=>d.n);
+  let visibleNums = [];
+
+  const TAGS = (function(){
+    const m = {};
+    DATA.forEach(d => d.g.forEach(t => { m[t] = (m[t]||0)+1; }));
+    return Object.keys(m).sort((a,b)=> m[b]-m[a]);
+  })();
+
+  function buildChips(){
+    const all = '<button class="chip' + (activeTag==='全部'?' on':'') + '" data-tag="全部">全部<span class="cnt">68</span></button>';
+    chipsWrap.innerHTML = all + TAGS.map(t =>
+      '<button class="chip' + (activeTag===t?' on':'') + '" data-tag="' + t + '">' + t + '<span class="cnt">' + (TAGS.indexOf(t)>-1? countByTag(t) : 0) + '</span></button>'
+    ).join('');
+  }
+  function countByTag(t){ return DATA.filter(d=>d.g.indexOf(t)>-1).length; }
+
+  function matches(d){
+    if(activeTag !== '全部' && d.g.indexOf(activeTag) === -1) return false;
+    if(!keyword) return true;
+    const k = keyword.toLowerCase();
+    return (d.t + ' ' + d.x + ' ' + d.g.join(' ') + ' ' + pad(d.n)).toLowerCase().indexOf(k) > -1;
+  }
+
+  function cardHTML(d){
+    return '<button class="card" data-n="' + d.n + '">' +
+      '<span class="idx mono">No.' + pad(d.n) + '</span>' +
+      '<img src="' + imgSrc(d.n) + '" alt="' + d.t + '" loading="lazy">' +
+      '<span class="meta"><span class="ttl">' + d.t + '</span><span class="tg mono">' + d.g[0] + '</span></span>' +
+    '</button>';
+  }
+
+  function render(){
+    const finalList = orderNums.map(n => DATA.find(d=>d.n===n)).filter(d => d && matches(d));
+    visibleNums = finalList.map(d=>d.n);
+    grid.innerHTML = finalList.map(cardHTML).join('');
+    countEl.textContent = finalList.length + ' / 68';
+    emptyEl.classList.toggle('hidden', finalList.length !== 0);
+    grid.classList.toggle('hidden', finalList.length === 0);
+    observeCards();
+  }
+
+  function observeCards(){
+    const cards = grid.querySelectorAll('.card');
+    cards.forEach((c,i) => {
+      c.classList.add('reveal');
+      c.style.transitionDelay = Math.min(i,12)*22 + 'ms';
+    });
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'60px'});
+    cards.forEach(c=>io.observe(c));
+    // 兜底：确保内容最终一定可见
+    setTimeout(()=>{ cards.forEach(c=>c.classList.add('in')); }, 1600);
+  }
+
+  // 筛选交互
+  chipsWrap.addEventListener('click', e=>{
+    const btn = e.target.closest('.chip');
+    if(!btn) return;
+    activeTag = btn.dataset.tag;
+    buildChips();
+    render();
+  });
+  searchEl.addEventListener('input', e=>{
+    keyword = e.target.value.trim();
+    render();
+  });
+  document.getElementById('clearBtn').addEventListener('click', ()=>{
+    keyword=''; activeTag='全部'; searchEl.value='';
+    buildChips(); render();
+  });
+
+  // 排序
+  document.querySelectorAll('[data-sort]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-sort]').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      const mode = btn.dataset.sort;
+      const arr = DATA.map(d=>d.n);
+      if(mode === 'rand'){
+        for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+      }
+      orderNums = arr;
+      render();
+    });
+  });
+
+  // 灯箱
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lbImg');
+  const lbIdx = document.getElementById('lbIdx');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbSub = document.getElementById('lbSub');
+  const lbTags = document.getElementById('lbTags');
+  const lbDown = document.getElementById('lbDown');
+  const lbCopy = document.getElementById('lbCopy');
+  let lbN = null;
+
+  function openLb(n){
+    lbN = n;
+    const d = DATA.find(x=>x.n===n);
+    lbImg.src = imgSrc(n);
+    lbImg.alt = d.t;
+    lbIdx.textContent = 'No.' + pad(n) + ' / 68';
+    lbTitle.textContent = d.t;
+    lbSub.textContent = d.x;
+    lbTags.innerHTML = d.g.map(t=>'<span class="mono text-[10px] tracking-[0.12em] border border-white/25 px-2 py-[3px] text-[var(--paper)]/80">' + t + '</span>').join('');
+    lbDown.href = imgSrc(n);
+    lbDown.setAttribute('download', 'logo-' + pad(n) + '.png');
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbN = null;
+  }
+  function stepLb(dir){
+    const maybe = visibleNums.length ? visibleNums : DATA.map(d=>d.n);
+    const i = maybe.indexOf(lbN);
+    if(i === -1) return;
+    const next = maybe[(i + dir + maybe.length) % maybe.length];
+    openLb(next);
+  }
+
+  grid.addEventListener('click', e=>{
+    const c = e.target.closest('.card');
+    if(c) openLb(Number(c.dataset.n));
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', ()=>stepLb(-1));
+  document.getElementById('lbNext').addEventListener('click', ()=>stepLb(1));
+  lb.addEventListener('click', e=>{ if(e.target === lb) closeLb(); });
+
+  lbCopy.addEventListener('click', ()=>{
+    const txt = 'No.' + pad(lbN) + ' ' + (DATA.find(x=>x.n===lbN).t);
+    if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>{
+      const old = lbCopy.textContent; lbCopy.textContent = '已复制'; setTimeout(()=>lbCopy.textContent = old, 1200);
+    });
+  });
+
+  document.addEventListener('keydown', e=>{
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLb();
+    if(e.key === 'ArrowLeft') stepLb(-1);
+    if(e.key === 'ArrowRight') stepLb(1);
+  });
+
+  // 随机抽一枚
+  document.getElementById('randomBtn').addEventListener('click', ()=>{
+    const n = DATA[Math.floor(Math.random()*DATA.length)].n;
+    openLb(n);
+  });
+
+  // 初始化
+  buildChips();
+  render();
+</script>
+</body>
+</html>
